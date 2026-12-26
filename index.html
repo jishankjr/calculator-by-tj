@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Calculator by TJ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="app">
+        <header class="header">
+            <button class="icon-btn" id="menu-btn" type="button" aria-label="Open navigation menu">
+                <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+            <h1 class="app-name"><span id="view-title">Calculator</span> <small>by TJ</small></h1>
+            <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode">☾</button>
+        </header>
+
+        <section class="view calculator-view" id="calculator-view" aria-label="Calculator">
+            <div class="display">
+                <div id="expression" class="expression"></div>
+                <div id="result" class="result" aria-live="polite">0</div>
+            </div>
+
+            <div class="toolbar">
+                <button class="tool-btn" id="history-btn" type="button"><span aria-hidden="true">↶</span> History</button>
+                <button class="tool-btn" id="expand-btn" type="button" aria-expanded="false" aria-controls="scientific"><span aria-hidden="true" id="expand-icon">⤢</span> Scientific</button>
+            </div>
+
+            <section class="scientific" id="scientific" hidden aria-label="Scientific keypad">
+                <div class="scientific-toolbar">
+                    <button id="angle-btn" type="button" aria-label="Change angle unit">DEG</button>
+                </div>
+                <div class="scientific-grid">
+                    <button type="button" data-value="sin(">sin</button>
+                    <button type="button" data-value="cos(">cos</button>
+                    <button type="button" data-value="tan(">tan</button>
+                    <button type="button" data-value="√(">√</button>
+                    <button type="button" data-value="log(">log</button>
+                    <button type="button" data-value="ln(">ln</button>
+                    <button type="button" data-value="abs(">abs</button>
+                    <button type="button" data-value="exp(">eˣ</button>
+                    <button type="button" data-value="π">π</button>
+                    <button type="button" data-value="e">e</button>
+                    <button type="button" data-value="^2">x²</button>
+                    <button type="button" data-value="^">xʸ</button>
+                </div>
+            </section>
+
+            <section class="keypad" aria-label="Calculator keypad">
+                <button class="clear-key" type="button" aria-label="All clear">AC</button>
+                <button class="function-key" type="button" data-value="()" aria-label="Open or close parentheses">( )</button>
+                <button class="function-key" type="button" aria-label="Percentage">%</button>
+                <button class="operator" type="button" aria-label="Divide">÷</button>
+
+                <button type="button">7</button>
+                <button type="button">8</button>
+                <button type="button">9</button>
+                <button class="operator" type="button" aria-label="Multiply">×</button>
+
+                <button type="button">4</button>
+                <button type="button">5</button>
+                <button type="button">6</button>
+                <button class="operator" type="button" aria-label="Subtract">−</button>
+
+                <button type="button">1</button>
+                <button type="button">2</button>
+                <button type="button">3</button>
+                <button class="operator" type="button" aria-label="Add">+</button>
+
+                <button type="button">0</button>
+                <button type="button">.</button>
+                <button class="function-key backspace-key" type="button" aria-label="Backspace">⌫</button>
+                <button class="equals" type="button" aria-label="Equals">=</button>
+            </section>
+        </section>
+
+        <section class="view converter-view" id="units-view" hidden aria-label="Unit converter">
+            <div class="field-group">
+                <label for="unit-category">Measurement</label>
+                <select id="unit-category"></select>
+            </div>
+            <div class="convert-card">
+                <label for="unit-value">From</label>
+                <select id="unit-from" aria-label="Convert from"></select>
+                <input id="unit-value" type="number" inputmode="decimal" step="any" value="1" aria-label="Value to convert">
+            </div>
+            <div class="swap-row">
+                <button class="swap-btn" id="swap-units" type="button" aria-label="Swap units">⇅</button>
+            </div>
+            <div class="convert-card output-card">
+                <label for="unit-to">To</label>
+                <select id="unit-to" aria-label="Convert to"></select>
+                <output id="unit-output" aria-live="polite">—</output>
+            </div>
+            <p class="conversion-note" id="unit-formula"></p>
+        </section>
+
+        <section class="view converter-view" id="numbers-view" hidden aria-label="Number system converter">
+            <div class="field-group">
+                <label for="number-base">Input base</label>
+                <select id="number-base">
+                    <option value="10">Decimal (base 10)</option>
+                    <option value="2">Binary (base 2)</option>
+                    <option value="8">Octal (base 8)</option>
+                    <option value="16">Hexadecimal (base 16)</option>
+                </select>
+            </div>
+            <div class="convert-card">
+                <label for="number-value">Integer</label>
+                <input id="number-value" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="256" value="42" aria-describedby="number-status">
+                <p id="number-status" class="conversion-note" aria-live="polite"></p>
+            </div>
+            <div class="base-results">
+                <div class="base-result"><span>Binary <small>2</small></span><output id="base-2">—</output></div>
+                <div class="base-result"><span>Octal <small>8</small></span><output id="base-8">—</output></div>
+                <div class="base-result"><span>Decimal <small>10</small></span><output id="base-10">—</output></div>
+                <div class="base-result"><span>Hexadecimal <small>16</small></span><output id="base-16">—</output></div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="menu-dialog" class="drawer" aria-labelledby="menu-title">
+        <div class="drawer-header">
+            <div><h2 id="menu-title">Calculator</h2><span class="muted">by TJ</span></div>
+            <button class="icon-btn close-btn" id="close-menu" type="button" aria-label="Close navigation">✕</button>
+        </div>
+        <nav class="drawer-nav" aria-label="Main navigation">
+            <button class="nav-item selected" type="button" data-view="calculator" aria-current="page"><span class="nav-icon" aria-hidden="true">⌗</span> Calculator</button>
+            <p class="nav-label">Converters</p>
+            <button class="nav-item" type="button" data-view="units"><span class="nav-icon" aria-hidden="true">⇄</span> Unit conversion</button>
+            <button class="nav-item" type="button" data-view="numbers"><span class="nav-icon" aria-hidden="true">01</span> Number systems</button>
+            <div class="nav-divider"></div>
+            <button class="nav-item" id="menu-history" type="button"><span class="nav-icon" aria-hidden="true">↶</span> History</button>
+            <button class="nav-item" id="menu-settings" type="button"><span class="nav-icon" aria-hidden="true">⚙</span> Settings</button>
+        </nav>
+        <div class="drawer-footer support-footer">
+            <a class="nav-item support-link" href="support.html">
+                <span class="nav-icon" aria-hidden="true">♡</span> Support
+            </a>
+            <span class="version-label">Version 2.2</span>
+        </div>
+    </dialog>
+
+    <dialog class="modal" id="history-dialog" aria-labelledby="history-title">
+        <div class="dialog-header">
+            <h2 id="history-title">History</h2>
+            <button class="icon-btn close-btn" id="close-history" type="button" aria-label="Close history">✕</button>
+        </div>
+        <div id="history-list"></div>
+        <button class="primary-btn" id="clear-history" type="button">Clear history</button>
+    </dialog>
+
+    <dialog class="modal" id="settings-dialog" aria-labelledby="settings-title">
+        <div class="dialog-header">
+            <h2 id="settings-title">Settings</h2>
+            <button class="icon-btn close-btn" id="close-settings" type="button" aria-label="Close settings">✕</button>
+        </div>
+        <div class="setting-row">
+            <label for="theme-setting">Theme</label>
+            <select id="theme-setting"><option value="light">Light</option><option value="dark">Dark</option></select>
+        </div>
+        <div class="setting-row">
+            <label for="vibration-setting">Key vibration</label>
+            <input id="vibration-setting" type="checkbox">
+        </div>
+        <div class="setting-row">
+            <label for="vibration-strength">Vibration duration</label>
+            <select id="vibration-strength">
+                <option value="25">25 ms · Light</option>
+                <option value="50">50 ms · Medium</option>
+                <option value="90">90 ms · Strong</option>
+            </select>
+        </div>
+        <button class="secondary-btn" id="test-vibration" type="button">Test vibration (200 ms)</button>
+        <p id="vibration-note" class="conversion-note" aria-live="polite"></p>
+        <div class="setting-row">
+            <label for="angle-setting">Angle unit</label>
+            <select id="angle-setting"><option value="deg">Degrees</option><option value="rad">Radians</option></select>
+        </div>
+    </dialog>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Support by TJ</title>
+    <script>
+        // Use the same saved theme as the calculator.
+        try {
+            const saved = JSON.parse(localStorage.getItem("tj-calculator-settings") || "{}");
+            if (saved && saved.theme === "dark") {
+                document.documentElement.dataset.theme = "dark";
+                document.querySelector('meta[name="theme-color"]').content = "#152332";
+            }
+        } catch {
+            // Use the light theme when saved settings cannot be read.
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app support-page">
+        <a href="index.html" class="icon-btn support-back" aria-label="Back to calculator">←</a>
+
+        <section class="support-content" aria-labelledby="support-title">
+            <h1 id="support-title">Support a Nepali Creator</h1>
+            <div class="qr-card">
+                <img id="support-qr" src="qr.png" alt="Scan this QR code to support the creator">
+                <p id="qr-unavailable" hidden>QR code unavailable.</p>
+            </div>
+            <img id="support-logo" class="support-logo" src="logo.png" alt="TJ">
+        </section>
+    </main>
+
+    <script>
+        const qr = document.getElementById("support-qr");
+        function showQrUnavailable() {
+            qr.hidden = true;
+            document.getElementById("qr-unavailable").hidden = false;
+        }
+        qr.addEventListener("error", showQrUnavailable);
+        if (qr.complete && !qr.naturalWidth) showQrUnavailable();
+
+        const logo = document.getElementById("support-logo");
+        logo.addEventListener("error", () => { logo.hidden = true; });
+        if (logo.complete && !logo.naturalWidth) logo.hidden = true;
+    </script>
+</body>
+</html>
